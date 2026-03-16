@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Shhh",
+  "version": "1.0",
+  "description": "",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "host_permissions": [
+    "https://*.googleapis.com/*"
+  ],
+  "commands": {
+    "ask-ai": {
+      "suggested_key": {
+        "default": "Alt+Z",
+        "mac": "Alt+Z"
+      },
+      "description": "Preguntar a la IA usando el texto seleccionado"
+    },
+    "hide-toast": {
+      "suggested_key": {
+        "default": "Alt+X",
+        "mac": "Alt+X"
+      },
+      "description": "Ocultar la respuesta"
+    }
+  }
+}

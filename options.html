@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Opciones</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 30px;
+      max-width: 600px;
+      background: #121212;
+      color: #e0e0e0;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border: 1px solid #333;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #ffffff;
+      border-bottom: 1px solid #333;
+      padding-bottom: 12px;
+    }
+    label {
+      font-weight: 500;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 6px;
+      color: #b0b0b0;
+    }
+    input[type="password"], input[type="number"], input[type="text"], input[type="color"], select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    input[type="color"] {
+      height: 40px;
+      padding: 4px;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .check-label {
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #666;
+    }
+    button {
+      padding: 12px 20px;
+      background: #333;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+    }
+    button:hover {
+      background: #444;
+      border-color: #666;
+    }
+    button.secondary {
+      background: transparent;
+      border: 1px solid #4da6ff;
+      color: #4da6ff;
+    }
+    button.secondary:hover {
+      background: rgba(77, 166, 255, 0.1);
+    }
+    .status {
+      margin-top: 16px;
+      font-size: 14px;
+      text-align: center;
+      min-height: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .section-title {
+      font-size: 15px;
+      color: #fff;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 6px;
+    }
+    .help {
+      font-size: 13px;
+      color: #888;
+      margin-top: 24px;
+      line-height: 1.6;
+      background: #1a1a1a;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #2a2a2a;
+    }
+    code {
+      background: #2a2a2a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Configuración</h2>
+    
+    <div class="section-title">API Key</div>
+    <label for="apiKey">Clave API de Groq:</label>
+    <input type="password" id="apiKey" placeholder="gsk_...">
+    
+    <div class="section-title">Apariencia</div>
+    <div class="grid">
+      <div>
+        <label for="fontFamily">Tipografía:</label>
+        <select id="fontFamily">
+          <option value="monospace">Monospace (Terminal)</option>
+          <option value="system-ui, sans-serif">Sans-serif (Moderna)</option>
+          <option value="serif">Serif (Clásica)</option>
+          <option value="'Courier New', Courier, monospace">Courier New</option>
+        </select>
+        
+        <label for="fontSize">Tamaño de letra (px):</label>
+        <input type="number" id="fontSize" min="6" max="32" step="1" value="10">
+        
+        <label for="textColor">Color de letra:</label>
+        <input type="color" id="textColor" value="#ffffff">
+        
+        <label for="textOpacity">Transparencia Letras (0.1 a 1.0):</label>
+        <input type="number" id="textOpacity" min="0.1" max="1.0" step="0.1" value="1.0">
+      </div>
+      
+      <div>
+        <label for="bgColor">Color de Fondo:</label>
+        <input type="color" id="bgColor" value="#000000">
+        
+        <label for="bgOpacity">Transparencia Fondo (0.0 a 1.0):</label>
+        <input type="number" id="bgOpacity" min="0.0" max="1.0" step="0.1" value="0.2">
+        
+        <label for="borderRadius">Bordes Redondeados (px, 0 = sin bordes):</label>
+        <input type="number" id="borderRadius" min="0" max="50" step="1" value="2">
+        
+        <label class="check-label">
+          <input type="checkbox" id="textShadow"> Aplicar sombra extra a la letra (Contraste)
+        </label>
+      </div>
+    </div>
+    
+    <div class="section-title">Vista Previa</div>
+    <div style="background: url('https://www.transparenttextures.com/patterns/cubes.png') #222; border-radius: 8px; border: 1px solid #444; height: 150px; position: relative; overflow: hidden; margin-bottom: 24px;">
+      <div style="position: absolute; top: 10px; left: 10px; color: #555; font-size: 12px; font-family: sans-serif;">(Simulador de Pantalla)</div>
+      
+      <!-- Contenedor del Toast de Preview -->
+      <div id="previewToast" style="position: absolute; padding: 2px 4px; pointer-events: none;">
+        La respuesta de IA aquí
+      </div>
+    </div>
+    
+    <div class="section-title">Comportamiento y Posición</div>
+    <div class="grid">
+      <div>
+        <label for="duration">Tiempo en pantalla (ms):</label>
+        <input type="number" id="duration" min="100" max="30000" step="100" value="3000">
+      </div>
+      <div>
+        <label for="xPos">Posición Horizontal:</label>
+        <select id="xPos">
+          <option value="left">Izquierda</option>
+          <option value="right">Derecha</option>
+        </select>
+        
+        <label for="yPos">Posición Vertical:</label>
+        <select id="yPos">
+          <option value="top">Arriba</option>
+          <option value="bottom" selected>Abajo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-title">Atajos de Teclado</div>
+    <button type="button" id="openShortcuts" class="secondary">Configurar Teclas (Abre menú de Chrome)</button>
+
+    <button id="save" style="margin-top: 16px;">Guardar Ajustes</button>
+    <div id="status" class="status"></div>
+  </div>
+  
+  <div class="help">
+    <p><b>IA Potente y Gratuita (Sin bloqueo por país)</b></p>
+    <p>Esta extensión usa <b>Groq (Llama 3 70B)</b>.</p>
+    <p>Para obtener tu clave gratuita:</p>
+    <ol>
+      <li>Visita <a href="https://console.groq.com/keys" target="_blank" style="color:#4da6ff;">Groq Console (API Keys)</a></li>
+      <li>Inicia sesión.</li>
+      <li>Pulsa en "Create API key".</li>
+      <li>Copia la clave (empieza por <code>gsk_...</code>) y pégala arriba.</li>
+    </ol>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>
