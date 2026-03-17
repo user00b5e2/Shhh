@@ -25,7 +25,7 @@ Para sacarle todo el partido a la IA de ultimísima generación, utilizamos **Ge
 3. En las extensiones de tu navegador (`chrome://extensions/`), localiza **"Shhh"** y haz clic en **Detalles > Opciones de la extensión**.
 4. Pega tu API de Google en la caja de Ajustes.
 5. Pulsa el botón **"🔄 Buscar"** para cargar dinámicamente todos los modelos disponibles en tu cuenta. Selecciona tu favorito de la lista desplegable.
-    * **Modelos Pro (Premium):** Si quieres usar **Gemini 3.1 Pro** sin recibir Error 404, DEBES ir a [Google AI Studio Billing](https://aistudio.google.com/app/billing), vincular una tarjeta y activar el plan Pay-As-You-Go. Solamente te cobrarán una fracción minúscula de céntimo ($0.003) por examen.
+    * **Modelos Pro (Premium):** Si quieres usar **Gemini 3.1 Pro** sin recibir Error 404, DEBES ir a [Google AI Studio Billing](https://aistudio.google.com/app/billing), vincular una tarjeta y activar el plan Pay-As-You-Go. Solamente te cobrarán una fracción minúscula de céntimo ($0.003) por pregunta.
 6. Ajusta los parámetros visuales en el simulador de pantalla y guarda.
 
 ## Uso en Acción
